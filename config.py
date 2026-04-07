@@ -32,19 +32,26 @@ WRITEBACK_SLEEP = 2.0
 CATEGORY_RULES = {
 
     "miku": [
-        "初音ミク", "Hatsune Miku", "hatsune miku",
-        "ミクさん", "初音みく", "初音ミクV3", "初音ミクNT",
+        "初音ミク", "Hatsune Miku", "hatsune miku", "HatsuneMiku",
+        "ミク", "Miku", "miku",
+        "ミクさん", "初音みく", "初音ミクV3", "初音ミクNT", "初音未来",
         "Project DIVA", "プロジェクトDIVA",
+        "MikuMikuDance", "MMD",
+        "雪ミク", "雪ミク2017", "レーシングミク", "桜ミク", "あぴミク",
+        "ニーゴミク", "ミクの日", "ラビットホール",
+        "ミクさんマジ天使", "これはいい初音",
     ],
 
     "vocaloid": [
         "VOCALOID", "Vocaloid", "vocaloid",
+        "ボーカロイド", "ボカロ",
         "鏡音リン", "鏡音レン", "鏡音リン・レン",
         "巡音ルカ", "MEIKO", "KAITO", "神威がくぽ", "氷山キヨテル",
         "IA", "flower", "flower(vocaloid)",
         "結月ゆかり", "CeVIO", "Synthesizer V", "SynthV",
         "可不", "KAFU", "星界", "裏命", "小春六花", "夏色花梨",
         "歌声合成", "音街ウナ", "v flower", "VY1", "VY2",
+        "VOICEROID",
     ],
 
     "utau": [
@@ -64,16 +71,23 @@ CATEGORY_RULES = {
 
     "hololive": [
         "ホロライブ", "hololive", "Hololive", "ホロライブプロダクション",
+        "HololiveEN", "ホロライブEN",
         "白上フブキ", "宝鐘マリン", "兎田ぺこら", "湊あくあ",
         "大空スバル", "百鬼あやめ", "戌神ころね", "猫又おかゆ",
-        "星街すいせい", "夏色まつり", "赤井はあと", "白銀ノエル",
+        "星街すいせい", "ほしまちぎゃらりー",
+        "夏色まつり", "赤井はあと", "白銀ノエル",
         "不知火フレア", "角巻わため", "常闇トワ", "桐生ココ",
         "獅白ぼたん", "雪花ラミィ", "尾丸ポルカ", "桃鈴ねね",
         "沙花叉クロヱ", "ラプラス・ダークネス", "鷹嶺ルイ",
-        "博衣こより", "風真いろは", "Gawr Gura", "Watson Amelia",
-        "Mori Calliope", "Takanashi Kiara", "Ninomae Ina'nis",
-        "IRyS", "Ceres Fauna", "Ouro Kronii", "Nanashi Mumei",
-        "Hakos Baelz", "Shiori Novella", "Nerissa Ravencroft",
+        "博衣こより", "風真いろは",
+        "さくらみこ", "潤羽るしあ",
+        "Gawr Gura", "がうる・ぐら", "GawrGura",
+        "Watson Amelia", "Mori Calliope", "Takanashi Kiara",
+        "Ninomae Ina'nis", "Ninomae_Ina'nis",
+        "IRyS", "IRySart",
+        "Ceres Fauna", "Ouro Kronii", "Nanashi Mumei",
+        "Hakos Baelz", "ハコス・ベールズ",
+        "Shiori Novella", "Nerissa Ravencroft",
     ],
 
     "nijisanji": [
@@ -85,19 +99,24 @@ CATEGORY_RULES = {
     ],
 
     "genshin": [
-        "原神", "Genshin Impact", "genshin",
+        "原神", "Genshin Impact", "genshin", "GenshinImpact",
         "蛍", "空", "パイモン", "胡桃", "甘雨", "神里綾華",
         "雷電将軍", "万葉", "フリーナ", "ナヴィア",
+        "ファルザン", "Faruzan", "珐露珊",
+        "シャルロット(原神)", "ナヒーダ",
     ],
 
     "blue-archive": [
-        "ブルーアーカイブ", "Blue Archive", "blue archive",
+        "ブルーアーカイブ", "Blue Archive", "blue archive", "BlueArchive",
         "ブルアカ",
+        "天童アリス", "一伊那尓栖", "竜華キサキ",
+        "キサキ(ブルーアーカイブ)", "ケイ(ブルーアーカイブ)", "空崎ヒナ", "古石ビジュー",
     ],
 
     "fate": [
-        "Fate/GrandOrder", "FGO", "Fate/kaleid liner プリズマ☆イリヤ",
-        "プリズマ☆イリヤ", "Fate/stay night",
+        "Fate/GrandOrder", "FGO", "Fate", "Fate/stay night",
+        "Fate/kaleid liner プリズマ☆イリヤ", "Fate/kaleidlinerプリズマ☆イリヤ",
+        "プリズマ☆イリヤ",
         "イリヤスフィール・フォン・アインツベルン",
         "イリヤスフィール(プリズマ☆イリヤ)",
         "美遊・エーデルフェルト", "クロエ・フォン・アインツベルン",
@@ -112,10 +131,12 @@ CATEGORY_RULES = {
     "neptunia": [
         "超次元ゲイムネプテューヌ", "ネプテューヌシリーズ",
         "ユニ(ネプテューヌ)", "ネプテューヌ",
+        "ブラックシスター", "ホワイトハート",
     ],
 
     "doa": [
-        "DOA", "DOAX", "dead_or_alive", "Dead or Alive",
+        "DOA", "DOAX", "DOAXVV", "dead_or_alive", "Dead or Alive",
+        "デッドオアアライブ",
         "マリー・ローズ", "marie_rose", "marie",
     ],
 
@@ -123,25 +144,30 @@ CATEGORY_RULES = {
         "プロジェクトセカイ", "プロセカ", "ProjectSEKAI",
         "朝比奈まふゆ", "宵崎奏", "東雲絵名",
         "小豆沢こはね", "白石杏", "天馬咲希", "鳳えむ",
+        "暁山瑞希", "喜多郁代", "三月なのか",
         "25時、ナイトコードで。",
     ],
 
     "vtuber": [
         "バーチャルYouTuber", "VTuber", "Vtuber",
+        "キズナアイ",
     ],
 
     "anime": [
         "アニメ", "manga", "漫画",
         "呪術廻戦", "鬼滅の刃", "進撃の巨人", "チェンソーマン",
-        "スパイファミリー", "ダンジョン飯", "葬送のフリーレン",
-        "ウマ娘", "アズールレーン", "アークナイツ", "アークナイツ:エンドフィールド",
+        "スパイファミリー", "ダンジョン飯", "葬送のフリーレン", "ユーベル(葬送のフリーレン)",
+        "ウマ娘", "アズールレーン", "アズレン", "アズールレーン1000users入り",
+        "ユニコーン(アズールレーン)", "綾波(アズールレーン)",
+        "アークナイツ", "アークナイツ:エンドフィールド", "明日方舟", "明日方舟终末地", "ペリカ(エンドフィールド)",
         "かぐや様は告らせたい", "四宮かぐや", "藤原千花", "伊井野ミコ", "早坂愛",
         "フェアリーテイル", "FAIRYTAIL", "ウェンディ・マーベル",
-        "艦これ", "艦隊これくしょん",
-        "ぼっち・ざ・ろっく!", "山田リョウ(ぼっち・ざ・ろっく!)", "伊地知虹夏",
-        "ガールズ&パンツァー", "島田愛里寿",
+        "艦これ", "艦隊これくしょん", "吹雪(艦隊これくしょん)",
+        "ぼっち・ざ・ろっく!", "後藤ひとり", "山田リョウ(ぼっち・ざ・ろっく!)", "伊地知虹夏",
+        "ガールズ&パンツァー", "ガルパン", "島田愛里寿",
         "League_of_Legends", "英雄联盟",
         "アイドルマスターシンデレラガールズ",
+        "AngelBeats!", "立華奏", "立華かなで",
     ],
 
     "original": [

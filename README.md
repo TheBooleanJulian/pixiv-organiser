@@ -1,182 +1,132 @@
+<div align="center">
+
 # pixiv-organiser
 
-Automatically categorise your Pixiv bookmarks by writing your own category tags
-back to them — based on the artwork's existing tags and NSFW rating.
+**Automatically tag your Pixiv bookmarks by category — based on artwork tags and NSFW rating.**
 
-Pixiv's built-in bookmark tags are powerful but tedious to apply manually.
-This tool reads your entire bookmark collection, matches each work against rules
-you define in `config.py`, and bulk-writes the resulting tags back to Pixiv.
+![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
+![License](https://img.shields.io/badge/license-MIT-00D4C8.svg)
 
-**Example:** any artwork tagged `初音ミク` or `Hatsune Miku` gets a `miku` bookmark
-tag. Any R-18 work automatically gets `nsfw`. One work can match multiple categories.
+</div>
 
 ---
 
-## Requirements
+## What it does
 
-- Python 3.10+
-- A Pixiv account with bookmarks
-- Your Pixiv **refresh token** (see below)
+Pixiv's bookmark tags are powerful but painful to apply at scale. pixiv-organiser reads your entire bookmark collection, matches each work against rules you define in `config.py`, and bulk-writes the resulting category tags back to Pixiv. Any artwork tagged `初音ミク` or `Hatsune Miku` gets a `miku` bookmark tag; any R-18 work automatically gets `nsfw`. One work can match multiple categories, and nothing is written until you're happy with the preview.
 
----
+## Features
 
-## Setup
+- **5-step pipeline** — harvest → analyse → categorise → write-back → verify, each a standalone script
+- **Tag frequency analysis** — ranks every tag in your collection so you know exactly which trigger tags to use in your rules
+- **Dry-run and preview modes** — inspect coverage stats and sample titles before touching Pixiv
+- **Safe write-back** — rate-limited to one API call per 2 seconds, progress saved every 50 bookmarks, safe to interrupt and resume
+- **Automatic re-auth** — token refreshed every 45 minutes so overnight runs on large collections don't fail mid-way
+- **Multi-label matching** — one artwork can match and receive multiple category tags
+- **Auto NSFW tagging** — R-18 and R-18G works are tagged `nsfw` without needing an explicit rule
+- **Public and private bookmarks** — harvest either or both
 
-**1. Install dependencies**
+## Tech Stack
 
-```
+| Layer | Choice |
+|---|---|
+| Language | Python 3.10+ |
+| Pixiv API | pixivpy3 |
+| Config | python-dotenv |
+
+## Quick Start
+
+```bash
+git clone https://github.com/TheBooleanJulian/pixiv-organiser
+cd pixiv-organiser
 pip install -r requirements.txt
+cp .env.example .env
+# fill in PIXIV_REFRESH_TOKEN and PIXIV_USER_ID (see below)
 ```
 
-**2. Get your Pixiv refresh token**
+**Get your refresh token:**
 
-```
+```bash
 pip install gppt
 python -m gppt login
+# copy the refresh_token it prints into .env
 ```
 
-This opens a browser login. Copy the `refresh_token` it prints.
-
-**3. Find your Pixiv user ID**
-
-It's the number in your profile URL:
+**Your Pixiv user ID** is the number in your profile URL:
 `https://www.pixiv.net/en/users/12345678` → `12345678`
 
-**4. Create your `.env` file**
+Then run the steps in order:
 
-```
-cp .env.example .env
-```
-
-Edit `.env` and fill in both values:
-
-```
-PIXIV_REFRESH_TOKEN=your_token_here
-PIXIV_USER_ID=12345678
+```bash
+python 1_harvest.py          # fetch bookmarks
+python 2_analyse.py          # inspect tag frequencies
+python 3_categorise.py       # preview category matching
+python 4_writeback.py --dry-run   # check before writing
+python 4_writeback.py        # write tags to Pixiv
+python 5_verify.py           # spot-check results
 ```
 
----
+## Configuration
 
-## Usage
+| Variable | Required | Description |
+|---|---|---|
+| `PIXIV_REFRESH_TOKEN` | ✅ | Pixiv OAuth refresh token (obtain via `gppt`) |
+| `PIXIV_USER_ID` | ✅ | Numeric Pixiv user ID from your profile URL |
 
-Run the steps in order. Each step's output feeds the next.
-
-### Step 1 — Harvest
-
-Fetch all your bookmarks and save them locally.
-
-```
-python 1_harvest.py              # public bookmarks (default)
-python 1_harvest.py --private    # private bookmarks only
-python 1_harvest.py --both       # public + private
-```
-
-This only reads from Pixiv — nothing is modified. Output: `cache/bookmarks_raw.json`.
-
----
-
-### Step 2 — Analyse
-
-Print a frequency table of every tag in your collection.
-
-```
-python 2_analyse.py
-python 2_analyse.py --top 200    # show more tags
-python 2_analyse.py --artist     # also rank top artists
-```
-
-**Read this output before the next step.** It shows the exact Japanese and English
-tags used in your bookmarks — copy relevant ones into `config.py`.
-
----
-
-### Step 3 — Categorise
-
-Apply your rules from `config.py` and preview the results.
-
-```
-python 3_categorise.py
-python 3_categorise.py --preview 10    # show 10 sample titles per category
-```
-
-Nothing is written to Pixiv yet. Edit `config.py` and re-run as many times as you
-like until the coverage stats look right.
-
----
-
-### Step 4 — Write-back
-
-Write the category tags to your Pixiv bookmarks.
-
-```
-python 4_writeback.py --dry-run     # preview without writing anything
-python 4_writeback.py               # live run
-python 4_writeback.py --limit 50    # test on first 50 bookmarks only
-python 4_writeback.py --reset       # clear progress and start over
-```
-
-- Always do a `--dry-run` first.
-- Rate-limited to one API call every 2 seconds to avoid bans.
-- Large collections take time — 10k bookmarks ≈ 6 hours. Run it overnight.
-- Progress is saved every 50 bookmarks. Safe to Ctrl+C and resume.
-- Re-auth happens automatically every 45 minutes so long runs don't fail mid-way.
-
----
-
-### Step 5 — Verify
-
-Spot-check that tags were actually written correctly by fetching a random sample
-from Pixiv and comparing expected vs actual tags.
-
-```
-python 5_verify.py
-python 5_verify.py --sample 20    # check 20 bookmarks per category
-```
-
----
-
-## Customising categories
-
-Edit `CATEGORY_RULES` in `config.py`:
+Category rules are defined in `config.py`:
 
 ```python
 CATEGORY_RULES = {
-    "your-tag-name": [
-        "日本語タグ",
-        "English tag",
-        "Another trigger",
-    ],
+    "miku": ["初音ミク", "Hatsune Miku"],
+    "your-tag": ["日本語タグ", "English trigger"],
 }
 ```
 
-- **Keys** become the bookmark tag visible in your Pixiv bookmarks.
-- **Values** are Pixiv artwork tags that trigger that category.
-- ASCII matching is case-insensitive. Japanese matching is exact.
-- One artwork can match multiple categories (multi-label).
-- `nsfw` is auto-assigned for any R-18 or R-18G work — no rule needed.
-- Artworks that match no rules are skipped (no tag written).
+Keys become the bookmark tag visible on Pixiv. Values are artwork tags that trigger it. ASCII matching is case-insensitive; Japanese matching is exact.
 
-Use Step 2's tag frequency table to find the right trigger tags for your
-collection — the exact spelling matters, especially for Japanese.
-
----
-
-## File structure
+## Project Structure
 
 ```
 pixiv-organiser/
-├── .env                     ← your credentials (gitignored)
-├── .env.example             ← template
-├── config.py                ← edit this to define your categories
-├── 1_harvest.py
-├── 2_analyse.py
-├── 3_categorise.py
-├── 4_writeback.py
-├── 5_verify.py
-├── requirements.txt
-└── cache/                   ← gitignored, created automatically
-    ├── bookmarks_raw.json   ← raw API data
-    ├── tag_frequencies.json ← output of step 2
-    ├── categorised.json     ← bookmarks with categories applied
-    └── checkpoint.json      ← write-back resume point
+|-- 1_harvest.py        # fetch bookmarks from Pixiv → cache/bookmarks_raw.json
+|-- 2_analyse.py        # print tag frequency table
+|-- 3_categorise.py     # apply config rules, preview coverage
+|-- 4_writeback.py      # write category tags back to Pixiv
+|-- 5_verify.py         # spot-check written tags against expected
+|-- config.py           # CATEGORY_RULES definition
+|-- .env.example
+`-- requirements.txt
 ```
+
+## Usage Notes
+
+- **Always run `--dry-run` before a live write-back.**
+- Large collections take time — 10 000 bookmarks ≈ 6 hours. Run overnight.
+- `1_harvest.py` accepts `--private` or `--both` flags.
+- `2_analyse.py` accepts `--top N` and `--artist` flags.
+- `3_categorise.py` accepts `--preview N` to show sample titles per category.
+- `4_writeback.py` accepts `--limit N`, `--reset`, and `--dry-run`.
+- `5_verify.py` accepts `--sample N`.
+
+## Status / Roadmap
+
+- [x] Full 5-step harvest → write-back pipeline
+- [x] Auto NSFW detection
+- [x] Resumable write-back with progress saving
+- [x] Automatic token refresh for long runs
+- [ ] GUI or web-based rule editor
+- [ ] Artist-based category rules
+
+## Changelog
+
+- **2026-04-07** — Initial public release; added `thebooleanjulian-bot-core` dependency
+
+## License
+
+MIT
+
+---
+
+<div align="center">
+<sub>Built by <a href="https://github.com/TheBooleanJulian">@TheBooleanJulian</a></sub>
+</div>

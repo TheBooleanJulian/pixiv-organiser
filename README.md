@@ -66,6 +66,22 @@ python 4_writeback.py        # write tags to Pixiv
 python 5_verify.py           # spot-check results
 ```
 
+## GUI
+
+Prefer a desktop applet over the CLI? Run:
+
+```bash
+python gui.py
+```
+
+This opens a native window (Flask backend + pywebview) with three tabs:
+
+- **Status** — shows whether `.env` is configured and which cache files have been generated
+- **Rules** — a visual editor for `CATEGORY_RULES`: add/remove categories and tags, search known tags by frequency (from `cache/tag_frequencies.json`) and click to add them, then save straight back to `config.py` (a `config.py.bak` backup is written first)
+- **Pipeline** — run any of the 5 steps with their common flags, with live streamed output in an on-screen console
+
+If `pywebview` can't open a native window in your environment, it falls back to printing a `localhost` URL you can open in a browser instead.
+
 ## Configuration
 
 | Variable | Required | Description |
@@ -94,6 +110,11 @@ pixiv-organiser/
 |-- 4_writeback.py      # write category tags back to Pixiv
 |-- 5_verify.py         # spot-check written tags against expected
 |-- config.py           # CATEGORY_RULES definition
+|-- gui.py              # desktop applet launcher (pywebview + Flask)
+|-- server/             # Flask backend + web UI for the GUI
+|   |-- app.py
+|   |-- templates/index.html
+|   `-- static/
 |-- .env.example
 `-- requirements.txt
 ```
@@ -114,7 +135,7 @@ pixiv-organiser/
 - [x] Auto NSFW detection
 - [x] Resumable write-back with progress saving
 - [x] Automatic token refresh for long runs
-- [ ] GUI or web-based rule editor
+- [x] GUI rule editor and pipeline dashboard (`gui.py`)
 - [ ] Artist-based category rules
 
 ## Changelog

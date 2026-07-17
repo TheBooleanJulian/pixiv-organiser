@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>pixiv-organiser</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">pixiv-organiser</div>
+  <nav class="tabs">
+    <button class="tab active" data-tab="status">Status</button>
+    <button class="tab" data-tab="rules">Rules</button>
+    <button class="tab" data-tab="pipeline">Pipeline</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ── Status tab ─────────────────────────────────────────────── -->
+  <section id="tab-status" class="panel active">
+    <h2>Setup</h2>
+    <div id="env-status" class="card-grid"></div>
+
+    <h2>Cache files</h2>
+    <div id="cache-status" class="card-grid"></div>
+  </section>
+
+  <!-- ── Rules tab ──────────────────────────────────────────────── -->
+  <section id="tab-rules" class="panel">
+    <div class="rules-toolbar">
+      <h2>Category rules</h2>
+      <div class="spacer"></div>
+      <input id="tag-search" type="search" placeholder="Search known tags…">
+      <button id="add-category-btn">+ Category</button>
+      <button id="save-rules-btn" class="primary">Save to config.py</button>
+    </div>
+    <div id="rules-status" class="status-line"></div>
+    <div class="rules-layout">
+      <div id="category-list" class="category-list"></div>
+      <aside class="tag-panel">
+        <h3>Known tags <span id="tag-count" class="muted"></span></h3>
+        <p class="hint">Click a tag to add it to the currently focused category.</p>
+        <div id="tag-freq-list" class="tag-freq-list"></div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── Pipeline tab ───────────────────────────────────────────── -->
+  <section id="tab-pipeline" class="panel">
+    <h2>Pipeline</h2>
+    <div class="steps">
+
+      <div class="step-card">
+        <h3>1 · Harvest</h3>
+        <p>Fetch bookmarks from Pixiv into <code>cache/bookmarks_raw.json</code>.</p>
+        <label>Mode
+          <select id="harvest-mode">
+            <option value="public">public</option>
+            <option value="private">private</option>
+            <option value="both">both</option>
+          </select>
+        </label>
+        <button class="run-btn" data-step="harvest">Run</button>
+      </div>
+
+      <div class="step-card">
+        <h3>2 · Analyse</h3>
+        <p>Print tag frequency table.</p>
+        <label>Top N <input id="analyse-top" type="number" value="100" min="1"></label>
+        <label><input id="analyse-artist" type="checkbox"> include top artists</label>
+        <button class="run-btn" data-step="analyse">Run</button>
+      </div>
+
+      <div class="step-card">
+        <h3>3 · Categorise</h3>
+        <p>Apply rules to cached bookmarks (read-only, local).</p>
+        <label>Preview N <input id="categorise-preview" type="number" value="0" min="0"></label>
+        <button class="run-btn" data-step="categorise">Run</button>
+      </div>
+
+      <div class="step-card danger">
+        <h3>4 · Write-back</h3>
+        <p>Writes category tags to Pixiv. Always dry-run first.</p>
+        <label><input id="writeback-dry" type="checkbox" checked> dry run</label>
+        <label><input id="writeback-scan" type="checkbox"> scan existing state</label>
+        <label><input id="writeback-reset" type="checkbox"> reset checkpoint</label>
+        <label>Limit <input id="writeback-limit" type="number" value="0" min="0"></label>
+        <button class="run-btn" data-step="writeback">Run</button>
+      </div>
+
+      <div class="step-card">
+        <h3>5 · Verify</h3>
+        <p>Spot-check written tags against expected categories.</p>
+        <label>Sample <input id="verify-sample" type="number" value="10" min="1"></label>
+        <button class="run-btn" data-step="verify">Run</button>
+      </div>
+
+    </div>
+
+    <div class="console-header">
+      <span id="run-indicator" class="muted">idle</span>
+      <div class="spacer"></div>
+      <button id="stop-btn" disabled>Stop</button>
+    </div>
+    <pre id="console"></pre>
+  </section>
+
+</main>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

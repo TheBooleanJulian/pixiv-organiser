@@ -2,3 +2,5 @@ pixivpy3>=3.7.5
 python-dotenv>=1.0.0
 tqdm>=4.0.0
 git+https://github.com/TheBooleanJulian/thebooleanjulian-bot-core.git@main
+flask>=3.0.0
+pywebview>=6.0

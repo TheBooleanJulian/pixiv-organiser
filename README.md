@@ -5,7 +5,7 @@
 **Automatically tag your Pixiv bookmarks by category — based on artwork tags and NSFW rating.**
 
 ![Python](https://img.shields.io/badge/-Python-3776AB?logo=python&logoColor=white)
-![License](https://img.shields.io/badge/license-MIT-00D4C8.svg)
+![License](https://img.shields.io/badge/license-AGPLv3%20%2B%20Commercial-00D4C8.svg)
 
 </div>
 
@@ -119,6 +119,10 @@ pixiv-organiser/
 `-- requirements.txt
 ```
 
+## Screenshots
+
+_Screenshots coming soon._
+
 ## Usage Notes
 
 - **Always run `--dry-run` before a live write-back.**
@@ -140,11 +144,16 @@ pixiv-organiser/
 
 ## Changelog
 
-- **2026-04-07** — Initial public release; added `thebooleanjulian-bot-core` dependency
+- **2026-07-18** — Added desktop GUI applet (`gui.py`, Flask + pywebview) with Status, Rules, and Pipeline tabs
+- **2026-04-08** — Added `thebooleanjulian-bot-core` dependency
+- **2026-04-07** — Initial public release
 
 ## License
 
-MIT
+This project is dual licensed.
+
+- Community Edition — [GNU Affero General Public License v3 (AGPLv3)](LICENSE). Free to use, modify, and self-host. If you distribute a modified version or run it as a network service, you must make the corresponding source available.
+- Commercial License — for organisations that want to embed, modify, or distribute this software without AGPLv3's obligations. See [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md).
 
 ---
 

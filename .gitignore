@@ -4,3 +4,5 @@ __pycache__/
 *.pyc
 .claude/
 config.py.bak
+# Google Drive / Windows folder metadata, never commit
+desktop.ini

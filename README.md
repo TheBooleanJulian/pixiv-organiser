@@ -123,7 +123,9 @@ pixiv-organiser/
 
 ## Screenshots
 
-_Screenshots coming soon._
+Shown with demo counts.
+
+![Status tab with setup checks and cached bookmark counts](docs/screenshots/status.png)
 
 ## Usage Notes
 
